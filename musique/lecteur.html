@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecteur — Atelier de Travail 2026</title>
+<script>try{var d=document.documentElement;d.setAttribute('data-theme',localStorage.getItem('theme')||'dark');d.setAttribute('data-font',localStorage.getItem('uifont')||'0')}catch(x){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  body { padding: 16px; }
+  .player { max-width: 420px; margin: 0 auto; padding: 18px; background: var(--card) !important; color: var(--ink) !important; border: 1px solid var(--bg2); border-bottom: 3px solid #d9945a; border-radius: 14px; }
+  .player h1 { margin: 0 0 4px; font-size: 1.5rem; text-align: center; }
+  #titre { text-align: center; font-family: Consolas, monospace; font-weight: bold; }
+  audio { width: 100%; margin: 10px 0; }
+  .nav { display: flex; justify-content: center; gap: 8px; }
+  ol { padding-left: 24px; font-family: Bahnschrift, "Segoe UI", sans-serif; }
+  ol button { margin: 2px 0 !important; padding: 5px 10px !important; width: 100%; text-align: left; border: 1px solid var(--bg2) !important; border-radius: 999px !important; background: var(--bg2) !important; color: var(--ink) !important; font: inherit !important; cursor: pointer; }
+  ol button.on { background: #4fa8ff !important; color: #06070a !important; }
+</style>
+</head>
+<body>
+<div class="player">
+  <h1>♫ Lecteur</h1>
+  <p class="meta" style="text-align:center">Cette fenêtre reste ouverte : la musique continue pendant la navigation.</p>
+  <div id="titre">Choisissez une piste</div>
+  <audio id="audio" controls preload="none"></audio>
+  <div class="nav"><button type="button" class="btn" id="prec">‹ Précédente</button><button type="button" class="btn" id="suiv">Suivante ›</button></div>
+  <ol id="liste"><li><button type="button" data-src="Musique%20%281%29.mp3">Musique (1)</button></li><li><button type="button" data-src="Musique%20%282%29.mp3">Musique (2)</button></li><li><button type="button" data-src="Musique%20%283%29.mp3">Musique (3)</button></li><li><button type="button" data-src="Musique%20%284%29.mp3">Musique (4)</button></li><li><button type="button" data-src="Musique%20%285%29.mp3">Musique (5)</button></li><li><button type="button" data-src="Musique%20%286%29.mp3">Musique (6)</button></li><li><button type="button" data-src="Musique%20%287%29.mp3">Musique (7)</button></li><li><button type="button" data-src="Musique%20%288%29.mp3">Musique (8)</button></li><li><button type="button" data-src="Musique%20%289%29.mp3">Musique (9)</button></li></ol>
+</div>
+<script>
+(function () {
+  var a = document.getElementById('audio'), btns = [].slice.call(document.querySelectorAll('#liste button')), i = -1;
+  function jouer(k) {
+    if (!btns.length) return;
+    i = (k + btns.length) % btns.length;
+    btns.forEach(function (b, j) { b.classList.toggle('on', j === i); });
+    a.src = btns[i].getAttribute('data-src');
+    document.getElementById('titre').textContent = btns[i].textContent;
+    a.play().catch(function () {});
+  }
+  btns.forEach(function (b, j) { b.addEventListener('click', function () { jouer(j); }); });
+  document.getElementById('prec').addEventListener('click', function () { jouer(i - 1); });
+  document.getElementById('suiv').addEventListener('click', function () { jouer(i + 1); });
+  a.addEventListener('ended', function () { jouer(i + 1); });
+})();
+</script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
